@@ -1,46 +1,46 @@
 # ahc000
-Template repository for AtCoder Heuristic Contest based on AHC039.
+AHC039をベースとしたAtCoder Heuristic Contestのテンプレートリポジトリです。
 
-## Cheat Sheet
+## チートシート
 
-### Init
+### 初期化
 
-Non-interactive init with Rust language and objective function `max`:
+Rust言語と目的関数`max`で非対話的に初期化：
 ```sh
 pahcer init -p ahc000 -o max -l rust
 ```
 
-Interactive init with C++ and objective function `min`:
+C++と目的関数`min`で対話的に初期化：
 ```sh
 pahcer init -p ahc030 -o min -l cpp -i
 ```
 
-Download tools
+ツールのダウンロード
 ```sh
 ./download-tools.sh "URL_TO_ZIP_FILE"
 ```
 
-Run `pahcer-studio`
+`pahcer-studio`の実行
 ```sh
 cd pahcer-studio
 yarn install && yarn start
 ```
 
-### Run
+### 実行
 
-All cases
+全ケース実行
 
 ```sh
 pahcer run
 ```
 
-Single case, copy output to clipboard
+単一ケース、出力をクリップボードにコピー
 
 ```sh
 ./run.sh 0 -c
 ```
 
-Single case, show output on the console
+単一ケース、コンソールに出力を表示
 
 ```sh
 ./run.sh 0 -o

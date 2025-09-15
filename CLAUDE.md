@@ -1,64 +1,64 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+このファイルは、このリポジトリでコードを扱う際にClaude Code (claude.ai/code) に対するガイダンスを提供します。
 
-## Project Overview
+## プロジェクト概要
 
-This is an AtCoder Heuristic Contest (AHC) template repository based on AHC039. It's a Rust-based optimization problem solver for competitive programming contests focused on heuristic algorithms.
+これはAHC039をベースとしたAtCoder Heuristic Contest (AHC) のテンプレートリポジトリです。ヒューリスティックアルゴリズムに焦点を当てた競技プログラミングコンテスト用のRustベースの最適化問題ソルバーです。
 
-## Instruction for solution development
+## 解法開発のための指示
 
-- Problem statement is in `PROBLEM.md`.
-- **ALWAYS** write/update your solution approach in `SOLUTION.md`, when you try a new idea.
-- **DO NOT REVERT** your ongoing implementation when you get stuck. Instead, stop implementation and write your thoughts in `SOLUTION.md`. I'll help you to fix it.
-- Implement your heuristic algorithm in `src/main.rs`.
-- Every time you make changes, **ALWAYS RUN TEST** by `./run.sh 0 -o`.
-- Receive input from `stdin` and output results to `stdout`. Use `proconio` for Input.
-    - Put inputs to `Input` struct.
-    - Put outputs to `Output` struct.
-- Put your logic in `solve()` function.
-    - Add a new function when you try a new solution.
-- **DO NOT MODIFY** files in `tools/`, `pahcer/` and `pahcer-studio/` directories.
-- **DO NOT USE** `timeout` command on execution of the program.
+- 問題文は`PROBLEM.md`にあります。
+- 新しいアイデアを試すときは、**必ず**`SOLUTION.md`に解法アプローチを記述/更新してください。
+- 行き詰まった時は進行中の実装を**元に戻さないでください**。代わりに実装を停止し、考えを`SOLUTION.md`に記述してください。修正を手伝います。
+- ヒューリスティックアルゴリズムは`src/main.rs`で実装してください。
+- 変更を加えるたびに、**必ずテストを実行**してください：`./run.sh 0 -o`
+- `stdin`から入力を受け取り、`stdout`に結果を出力してください。入力には`proconio`を使用してください。
+    - 入力は`Input`構造体に格納してください。
+    - 出力は`Output`構造体に格納してください。
+- ロジックは`solve()`関数に記述してください。
+    - 新しい解法を試す際は新しい関数を追加してください。
+- `tools/`、`pahcer/`、`pahcer-studio/`ディレクトリ内のファイルは**変更しないでください**。
+- プログラム実行時に`timeout`コマンドは**使用しないでください**。
 
-## Key Architecture
+## 主要アーキテクチャ
 
-- **Main solver**: `src/main.rs` - Contains the core optimization algorithm.
-- **Tools integration**: Uses `pahcer` runner for automated testing and `pahcer-studio` for visualization
+- **メインソルバー**: `src/main.rs` - コアとなる最適化アルゴリズムを含みます
+- **ツール統合**: 自動テスト用に`pahcer`ランナー、可視化用に`pahcer-studio`を使用
 
-## Development Commands
+## 開発コマンド
 
-### Building and Running
+### ビルドと実行
 ```bash
-# Build release binary
+# リリースバイナリをビルド
 cargo build --release
 
-# Run single test case
-./run.sh <test_number>           # Save output to tools/out/
-./run.sh <test_number> -c        # Copy output to clipboard
-./run.sh <test_number> -o        # Print output to console
+# 単一テストケースの実行
+./run.sh <test_number>           # 出力をtools/out/に保存
+./run.sh <test_number> -c        # 出力をクリップボードにコピー
+./run.sh <test_number> -o        # 出力をコンソールに表示
 ```
 
-### Configuration
-- **pahcer_config.toml**: Defines test execution, scoring, and compilation steps
-- **Test range**: Seeds 0-99 by default in pahcer config
+### 設定
+- **pahcer_config.toml**: テスト実行、スコアリング、コンパイル手順を定義
+- **テスト範囲**: pahcer設定でデフォルトではシード0-99
 
-## Project Structure
+## プロジェクト構造
 
 ```
-src/main.rs             # Main solver with random search algorithm
-tools/                  # Contest tools (generator, visualizer) **DO NOT MODIFY**
-  ├── in/               # Input test files
-  ├── out/              # Output files
-  └── src/              # Tool binaries (gen, vis)
-pahcer/                 # Test execution results **DO NOT MODIFY**
-pahcer-studio/          # Web-based visualization (TypeScript/Vite) **DO NOT MODIFY**
-run.sh                  # Single test execution script
-PROBLEM.md              # Problem statement **DO NOT MODIFY**
-SOLUTION.md             # Explanation of solution approach.
+src/main.rs             # ランダム探索アルゴリズムを含むメインソルバー
+tools/                  # コンテストツール（ジェネレータ、ビジュアライザー）**変更禁止**
+  ├── in/               # 入力テストファイル
+  ├── out/              # 出力ファイル
+  └── src/              # ツールバイナリ（gen、vis）
+pahcer/                 # テスト実行結果 **変更禁止**
+pahcer-studio/          # Webベース可視化（TypeScript/Vite）**変更禁止**
+run.sh                  # 単一テスト実行スクリプト
+PROBLEM.md              # 問題文 **変更禁止**
+SOLUTION.md             # 解法アプローチの説明
 ```
 
-## Testing Workflow
+## テストワークフロー
 
-1. Use `./run.sh N` for quick single case testing during development
-    - where `N` is the test case number (0-)
+1. 開発中の迅速な単一ケーステストには`./run.sh N`を使用してください
+    - ここで`N`はテストケース番号（0-）です
